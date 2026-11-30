@@ -8,7 +8,7 @@ DOTFILES="$(cd "$(dirname "$0")" && pwd)"
 echo "Installing dotfiles from $DOTFILES"
 
 # link <repo path> <target in $HOME>
-# Existing real files/folders are moved aside to <target>.bak, never deleted.
+# Existing real files/folders are moved aside to <target>.bak-<timestamp>, never deleted.
 link() {
   local src="$DOTFILES/$1" dest="$2"
   mkdir -p "$(dirname "$dest")"
@@ -19,8 +19,9 @@ link() {
   if [ -L "$dest" ]; then
     rm "$dest"
   elif [ -e "$dest" ]; then
-    mv "$dest" "$dest.bak"
-    echo "  backup   $dest -> $dest.bak"
+    local bak="$dest.bak-$(date +%Y%m%d-%H%M%S)"
+    mv "$dest" "$bak"
+    echo "  backup   $dest -> $bak"
   fi
   ln -s "$src" "$dest"
   echo "  linked   $dest -> $src"

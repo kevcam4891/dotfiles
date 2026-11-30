@@ -46,7 +46,9 @@ step "dotfiles repo"
 if [ ! -d "$DOTFILES/.git" ]; then
   git clone "$REPO_HTTPS" "$DOTFILES"
 else
-  echo "already at $DOTFILES"
+  # Get the latest version; never touches local edits (fast-forward only)
+  git -C "$DOTFILES" pull --ff-only -q && echo "already at $DOTFILES (updated)" \
+    || echo "already at $DOTFILES (couldn't update; using the local copy as-is)"
 fi
 
 # 4. Shared config (zsh, git) — same script used on Linux
@@ -61,7 +63,9 @@ HS_DEST="$HOME/.hammerspoon/init.lua"
 if [ -L "$HS_DEST" ] && [ "$(readlink "$HS_DEST")" = "$HS_SRC" ]; then
   echo "init.lua already linked"
 else
-  [ -e "$HS_DEST" ] && [ ! -L "$HS_DEST" ] && mv "$HS_DEST" "$HS_DEST.bak" && echo "backed up old init.lua to init.lua.bak"
+  if [ -e "$HS_DEST" ] && [ ! -L "$HS_DEST" ]; then
+    BAK="$HS_DEST.bak-$(date +%Y%m%d-%H%M%S)"; mv "$HS_DEST" "$BAK" && echo "backed up old init.lua to $BAK"
+  fi
   ln -sfn "$HS_SRC" "$HS_DEST" && echo "linked $HS_DEST -> $HS_SRC"
 fi
 [ -d "$HOME/.hammerspoon/Spoons/SpaceName.spoon" ] \
@@ -73,7 +77,10 @@ bash "$DOTFILES/mac/macos-defaults.sh"
 
 # 6. 1Password as the SSH agent — GitHub keys live in 1Password, never on disk
 step "1Password SSH agent"
-brew install --cask 1password 1password-cli
+# Skip anything already present, even if installed outside Homebrew
+# (brew errors out if the app already exists in /Applications)
+[ -d /Applications/1Password.app ] || brew install --cask 1password
+command -v op >/dev/null 2>&1 || brew install --cask 1password-cli
 OP_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
 if [ ! -S "$OP_SOCK" ]; then
   open -a 1Password
@@ -93,7 +100,10 @@ fi
 
 # 7. GitHub SSH — needed for the private examspark Homebrew tap
 step "GitHub SSH access"
-if ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -T git@github.com 2>&1 | grep -q "successfully authenticated"; then
+# `ssh -T` to GitHub always exits 1 (no shell access), even on success, so check
+# its output instead of its exit code (a pipeline would fail under pipefail).
+SSH_OUT=$(ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -T git@github.com 2>&1 || true)
+if [[ "$SSH_OUT" == *"successfully authenticated"* ]]; then
   echo "ok"
   git -C "$DOTFILES" remote set-url origin "$REPO_SSH"   # so you can push changes
 else
@@ -106,6 +116,11 @@ fi
 step "Homebrew packages (mac/Brewfile)"
 echo "App Store apps need you signed in to the App Store app first."
 ask "Signed in and ready?" || { echo "Run this script again when ready."; exit 0; }
+# Homebrew 7+ refuses to load formulae from non-official taps until you trust them.
+# Trust every tap listed in the Brewfile.
+TAPS=()
+while IFS= read -r t; do TAPS+=("$t"); done < <(sed -nE 's/^tap "([^"]+)".*/\1/p' "$DOTFILES/mac/Brewfile")
+if [ ${#TAPS[@]} -gt 0 ]; then brew trust --tap "${TAPS[@]}"; fi
 brew bundle --file="$DOTFILES/mac/Brewfile" \
   || echo "Some items failed. Re-run: brew bundle --file=$DOTFILES/mac/Brewfile"
 

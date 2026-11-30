@@ -132,7 +132,7 @@ mas "Magnet", id: 441258766
 # mas "Patterns", id: 429449079
 mas "Easy CSV Editor", id: 1171346381
 # mas "Table Tool", id: 1122008420
-mas "LittleIpsum", id: 405772121
+# mas "LittleIpsum", id: 405772121   # removed from the App Store; install fails
 # mas "Tempus Stopwatch", id: 1491326665
 # mas "Awesome Screenshot & Recorder", id: 1531282066
 # mas "Advanced Screen Share", id: 1597458111
