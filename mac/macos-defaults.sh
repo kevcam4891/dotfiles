@@ -30,4 +30,8 @@ done
 defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
 defaults write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
 
+# --- Scrolling: turn OFF natural scrolling ---
+# Same as System Settings → Trackpad → Scroll & Zoom → Natural scrolling (also applies to mice)
+defaults write NSGlobalDomain com.apple.swipescrolldirection -bool false
+
 echo "macOS settings applied. Log out and back in for trackpad changes to take effect."
