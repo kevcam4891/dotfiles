@@ -1,0 +1,145 @@
+# Brewfile — Mac apps and command-line tools (macOS only)
+# Installed by mac/bootstrap-mac.sh. To run on its own:   brew bundle --file=~/dotfiles/mac/Brewfile
+# See what's missing:   brew bundle check --verbose --file=~/dotfiles/mac/Brewfile
+
+# ─── Taps ─────────────────────────────────────────────────────────────
+# Private tap: needs your GitHub SSH key set up on the new machine first.
+tap "examspark/examspark", "ssh://git@github.com/examspark/homebrew-examspark.git"
+tap "oven-sh/bun"
+tap "withgraphite/tap"
+
+# ─── CLI tools ────────────────────────────────────────────────────────
+# Cloud / infra
+brew "awscli"
+brew "cdk"
+brew "cfn-flip"
+brew "cloudflared"
+cask "session-manager-plugin"          # AWS SSM
+brew "examspark/examspark/opaws"
+
+# Git / dev workflow
+brew "gh"
+brew "git-revise"
+brew "withgraphite/tap/graphite"       # `gt`
+
+# JS / Python / Java runtimes
+brew "nvm"                             # Node versions are installed by setup.sh
+brew "pnpm"
+# brew "oven-sh/bun/bun"                 # you currently have bun via ~/.bun; this replaces it
+# brew "python@3.10"
+# brew "python@3.9"                    # end-of-life; uncomment only if something still needs it
+# brew "openjdk"
+# cask "miniforge"                       # conda
+
+# Shell utilities
+brew "coreutils"
+brew "gnu-sed"
+brew "jq"
+brew "the_silver_searcher"             # `ag`
+brew "parallel"
+brew "sponge"
+brew "fswatch"
+brew "htop"
+brew "pstree"
+brew "mosh"
+
+# Data / documents
+# brew "duckdb"
+# brew "graphviz"
+# brew "pdfcpu"
+# brew "poppler"
+# cask "mactex"                          # ~5 GB; includes TeXShop, BibDesk, LaTeXiT
+
+# Build helper (was installed explicitly; keep if you compile native stuff)
+# brew "pkgconf"
+
+# ─── Apps: work & productivity ───────────────────────────────────────
+cask "1password"
+cask "1password-cli"
+cask "notion"
+cask "slack"
+cask "zoom"
+cask "microsoft-teams"
+# cask "webex"
+# cask "dialpad"
+# cask "amazon-chime"
+# cask "microsoft-word"
+# cask "microsoft-excel"
+# cask "microsoft-powerpoint"
+# cask "microsoft-outlook"
+# cask "microsoft-onenote"
+# cask "onedrive"
+cask "google-drive"
+# cask "adobe-acrobat-reader"
+cask "drata-agent"
+cask "wispr-flow"
+
+# ─── Apps: browsers ──────────────────────────────────────────────────
+cask "google-chrome"
+cask "firefox"
+# cask "microsoft-edge"
+
+# ─── Apps: development ───────────────────────────────────────────────
+cask "iterm2"
+cask "visual-studio-code"
+cask "sublime-text"
+# cask "docker-desktop"
+# cask "postman"
+cask "dynobase"
+cask "cyberduck"
+# cask "sourcetree"
+# cask "tower"
+# cask "rstudio"
+# cask "r-app"
+
+# ─── Apps: AI ─────────────────────────────────────────────────────────
+cask "claude"
+cask "chatgpt"
+# cask "codex-app"
+
+# ─── Apps: design & media ────────────────────────────────────────────
+# cask "figma"
+# cask "sketch"
+# cask "adobe-creative-cloud"            # then install Photoshop / Illustrator from CC
+# cask "iconjar"
+# cask "iconset"
+cask "screenflow"
+# cask "handbrake-app"
+# cask "audacity"
+# cask "ultimate-vocal-remover"
+cask "spotify"
+
+# ─── Apps: system utilities ──────────────────────────────────────────
+cask "hammerspoon"
+# cask "bartender"                       # installs current version (you have Bartender 5; license may differ)
+cask "istat-menus"
+cask "cleanshot"
+# cask "shottr"
+cask "pastebot"
+# cask "keycastr"
+# cask "fluor"
+# cask "muteme"
+# cask "logitech-options"                # legacy app you have; Logitech now recommends "logi-options+"
+
+# ─── Mac App Store (requires being signed in to the App Store) ───────
+brew "mas"
+mas "Amphetamine", id: 937984704
+mas "Magnet", id: 441258766
+# mas "Things 3", id: 904280696
+# mas "DaisyDisk", id: 411643860
+# mas "The Unarchiver", id: 425424353
+# mas "Evernote", id: 406056744
+# mas "Patterns", id: 429449079
+mas "Easy CSV Editor", id: 1171346381
+# mas "Table Tool", id: 1122008420
+mas "LittleIpsum", id: 405772121
+# mas "Tempus Stopwatch", id: 1491326665
+# mas "Awesome Screenshot & Recorder", id: 1531282066
+# mas "Advanced Screen Share", id: 1597458111
+# mas "Blackmagic Disk Speed Test", id: 425264550
+# mas "Keynote", id: 409183694
+# mas "Numbers", id: 409203825
+# mas "Pages", id: 409201541
+# mas "iMovie", id: 408981434
+# mas "GarageBand", id: 682658836
+# mas "Xcode", id: 497799835           # very large; comment out if you don't need it right away
