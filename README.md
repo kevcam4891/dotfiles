@@ -21,7 +21,7 @@ My shell, git, editor and Mac setup.
 2. Sign in to the App Store app.
 3. Run:
 
-       curl -fsSL https://raw.githubusercontent.com/kevcam4891/dotfiles/master/mac/bootstrap-mac.sh | bash
+       curl -fsSL https://raw.githubusercontent.com/kevcam4891/dotfiles/main/mac/bootstrap-mac.sh | bash
 
    (On a totally fresh Mac it'll stop once to install Apple's command line tools; just run it again afterwards.)
 

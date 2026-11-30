@@ -2,7 +2,7 @@
 # bootstrap-mac.sh — set up a Mac from scratch (macOS ONLY).
 #
 # On a brand-new Mac, paste this into Terminal:
-#   curl -fsSL https://raw.githubusercontent.com/kevcam4891/dotfiles/master/mac/bootstrap-mac.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/kevcam4891/dotfiles/main/mac/bootstrap-mac.sh | bash
 # Or, if the repo is already cloned:
 #   bash ~/dotfiles/mac/bootstrap-mac.sh
 #
@@ -46,6 +46,15 @@ step "dotfiles repo"
 if [ ! -d "$DOTFILES/.git" ]; then
   git clone "$REPO_HTTPS" "$DOTFILES"
 else
+  # The default branch was renamed master -> main; fix up clones made before that
+  git -C "$DOTFILES" fetch -q --prune origin || true
+  if [ "$(git -C "$DOTFILES" branch --show-current)" = "master" ] \
+     && git -C "$DOTFILES" show-ref -q --verify refs/remotes/origin/main; then
+    git -C "$DOTFILES" branch -m master main
+    git -C "$DOTFILES" branch -u origin/main main
+    git -C "$DOTFILES" remote set-head origin -a >/dev/null
+    echo "switched local branch master -> main"
+  fi
   # Get the latest version; never touches local edits (fast-forward only)
   git -C "$DOTFILES" pull --ff-only -q && echo "already at $DOTFILES (updated)" \
     || echo "already at $DOTFILES (couldn't update; using the local copy as-is)"
