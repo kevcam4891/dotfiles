@@ -1,0 +1,12 @@
+# Shared git settings (any machine). Linked to ~/.gitconfig by install.sh.
+# Personal/machine-specific settings (name, email, GUI tools) go in ~/.gitconfig.local,
+# which is NOT in this repo.
+
+[core]
+	excludesfile = ~/dotfiles/git/gitignore_global
+[push]
+	autoSetupRemote = true
+
+# Last, so anything in the local file wins
+[include]
+	path = ~/.gitconfig.local

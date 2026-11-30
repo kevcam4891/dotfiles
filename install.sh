@@ -1,47 +1,51 @@
 #!/bin/bash
+# install.sh — links shared config (zsh, git) from this repo into $HOME.
+# Works on ANY machine (Mac or Linux). Mac-only setup lives in mac/bootstrap-mac.sh.
+# Safe to re-run.
 set -e
 
 DOTFILES="$(cd "$(dirname "$0")" && pwd)"
-
 echo "Installing dotfiles from $DOTFILES"
 
-# --- Zsh ---
-SOURCE_LINE="source $DOTFILES/zsh/zshrc"
-if [ -f "$HOME/.zshrc" ]; then
-  if ! grep -qF "$SOURCE_LINE" "$HOME/.zshrc"; then
-    echo "" >> "$HOME/.zshrc"
-    echo "# Dotfiles" >> "$HOME/.zshrc"
-    echo "$SOURCE_LINE" >> "$HOME/.zshrc"
-    echo "Added source line to ~/.zshrc"
-  else
-    echo "~/.zshrc already sources dotfiles"
+# link <repo path> <target in $HOME>
+# Existing real files/folders are moved aside to <target>.bak, never deleted.
+link() {
+  local src="$DOTFILES/$1" dest="$2"
+  mkdir -p "$(dirname "$dest")"
+  if [ -L "$dest" ] && [ "$(readlink "$dest")" = "$src" ]; then
+    echo "  ok       $dest"
+    return
   fi
+  if [ -L "$dest" ]; then
+    rm "$dest"
+  elif [ -e "$dest" ]; then
+    mv "$dest" "$dest.bak"
+    echo "  backup   $dest -> $dest.bak"
+  fi
+  ln -s "$src" "$dest"
+  echo "  linked   $dest -> $src"
+}
+
+# --- Zsh ---
+# ~/.zshrc stays a local file (for machine-specific settings and secrets);
+# it just sources the shared config from this repo.
+SOURCE_LINE="source $DOTFILES/zsh/zshrc"
+if [ -f "$HOME/.zshrc" ] && grep -qF "$SOURCE_LINE" "$HOME/.zshrc"; then
+  echo "  ok       ~/.zshrc sources dotfiles"
 else
-  echo "# Dotfiles" > "$HOME/.zshrc"
-  echo "$SOURCE_LINE" >> "$HOME/.zshrc"
-  echo "Created ~/.zshrc with source line"
+  printf '\n# Dotfiles\n%s\n' "$SOURCE_LINE" >> "$HOME/.zshrc"
+  echo "  updated  ~/.zshrc now sources dotfiles"
 fi
 
-# --- Claude skills ---
-mkdir -p "$HOME/.claude"
-TARGET="$DOTFILES/claude/skills"
-
-if [ -L "$HOME/.claude/skills" ]; then
-  CURRENT=$(readlink "$HOME/.claude/skills")
-  if [ "$CURRENT" = "$TARGET" ]; then
-    echo "~/.claude/skills already symlinked"
-  else
-    rm "$HOME/.claude/skills"
-    ln -s "$TARGET" "$HOME/.claude/skills"
-    echo "Updated ~/.claude/skills symlink"
-  fi
-elif [ -d "$HOME/.claude/skills" ]; then
-  mv "$HOME/.claude/skills" "$HOME/.claude/skills.bak"
-  ln -s "$TARGET" "$HOME/.claude/skills"
-  echo "Backed up existing skills to ~/.claude/skills.bak and created symlink"
-else
-  ln -s "$TARGET" "$HOME/.claude/skills"
-  echo "Created ~/.claude/skills symlink"
+# --- Git ---
+# Move an existing real ~/.gitconfig to ~/.gitconfig.local so name/email are kept.
+if [ -f "$HOME/.gitconfig" ] && [ ! -L "$HOME/.gitconfig" ] && [ ! -e "$HOME/.gitconfig.local" ]; then
+  mv "$HOME/.gitconfig" "$HOME/.gitconfig.local"
+  echo "  moved    ~/.gitconfig -> ~/.gitconfig.local (your name/email are kept there)"
+fi
+link git/gitconfig "$HOME/.gitconfig"
+if ! git config --global --includes user.email >/dev/null 2>&1; then
+  echo "  NOTE     set your git identity:  git config --file ~/.gitconfig.local user.email you@example.com"
 fi
 
 echo "Done!"
