@@ -22,6 +22,17 @@ for d in "${TRACKPADS[@]}"; do
   defaults write "$d" TrackpadFourFingerHorizSwipeGesture -int 2
   defaults write "$d" TrackpadFourFingerVertSwipeGesture -int 2
 done
+# System Settings keeps a per-Mac copy of the same choices; keep it in step.
+defaults -currentHost write NSGlobalDomain com.apple.trackpad.threeFingerDragGesture -int 1
+defaults -currentHost write NSGlobalDomain com.apple.trackpad.threeFingerHorizSwipeGesture -int 0
+defaults -currentHost write NSGlobalDomain com.apple.trackpad.threeFingerVertSwipeGesture -int 0
+defaults -currentHost write NSGlobalDomain com.apple.trackpad.fourFingerHorizSwipeGesture -int 2
+defaults -currentHost write NSGlobalDomain com.apple.trackpad.fourFingerVertSwipeGesture -int 2
+
+# --- Trackpad: four-finger swipe down = App Exposé (all windows of the current app) ---
+# Same as System Settings → Trackpad → More Gestures → App Exposé. Off by default.
+defaults write com.apple.dock showAppExposeGestureEnabled -bool true
+killall Dock 2>/dev/null || true
 
 # --- Trackpad: tap to click ---
 for d in "${TRACKPADS[@]}"; do

@@ -11,7 +11,7 @@ My shell, git, editor and Mac setup.
 | `git/gitconfig` | Shared git settings. Linked to `~/.gitconfig`. | Any machine |
 | `git/gitignore_global` | Files git always ignores (`.DS_Store`, etc). | Any machine |
 | `mac/bootstrap-mac.sh` | **Fresh Mac setup**: Apple dev tools, Homebrew, clones this repo, runs `install.sh`, Oh My Zsh, Hammerspoon, apps, Node, global npm tools (`awsp`), Claude Code, examspark team skills. Refuses to run on non-Macs. | macOS only |
-| `mac/macos-defaults.sh` | macOS system settings: three-finger drag, tap to click, natural scrolling off. Add more `defaults write` lines here. | macOS only |
+| `mac/macos-defaults.sh` | macOS system settings: three-finger drag, four-finger swipe down for App Exposé, tap to click, natural scrolling off. Add more `defaults write` lines here. | macOS only |
 | `mac/Brewfile` | Every app and CLI tool to install with Homebrew, plus App Store apps. | macOS only |
 | `mac/hammerspoon/init.lua` | Hotkeys and command palette. Linked to `~/.hammerspoon/init.lua`. | macOS only |
 
