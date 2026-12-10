@@ -43,7 +43,13 @@ if [ -d "$HOME/.oh-my-zsh" ]; then
   # direnv loads .envrc files (e.g. AWS_PROFILE for ~/dev/campfire); its plugin warns if direnv is missing
   (( $+commands[direnv] )) && plugins+=(direnv)
   SHOW_AWS_PROMPT=false               # aws plugin: don't add the profile to the right-hand prompt...
+  _omz_had_pager=${+PAGER} _omz_had_less=${+LESS}
   source "$ZSH/oh-my-zsh.sh"
+  # Oh My Zsh sets PAGER=less and LESS=-R when they're unset. Undo that: with LESS unset,
+  # git and the AWS CLI use less -FRX, which prints short output directly instead of paging it.
+  (( _omz_had_pager )) || unset PAGER
+  (( _omz_had_less )) || unset LESS
+  unset _omz_had_pager _omz_had_less
 
   # ...show it at the start of the prompt instead, e.g. "[aws:examspark-dev-kevin] ➜ dotfiles".
   # Shows nothing when AWS_PROFILE is unset.
