@@ -34,6 +34,16 @@ fi
 export CLICOLOR=1
 # ----------------------------------------------------------------------
 
+# --- Oh My Zsh (installed by mac/bootstrap-mac.sh) ---------------------
+# Loaded before the aliases below so ours win over plugin aliases (e.g. git's gco, ll).
+if [ -d "$HOME/.oh-my-zsh" ]; then
+  export ZSH="$HOME/.oh-my-zsh"
+  ZSH_THEME="robbyrussell"
+  plugins=(git aws)                   # aws: shows the current AWS_PROFILE in the right-hand prompt
+  source "$ZSH/oh-my-zsh.sh"
+fi
+# ----------------------------------------------------------------------
+
 alias ll="ls -lah"
 alias ze="vim ~/.zshrc"
 alias zs="source ~/.zshrc"

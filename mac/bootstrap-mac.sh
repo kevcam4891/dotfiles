@@ -64,6 +64,14 @@ fi
 step "Shared config"
 bash "$DOTFILES/install.sh"
 
+# 4b. Oh My Zsh (loaded by zsh/zshrc). Keeps ~/.zshrc and the login shell as they are.
+step "Oh My Zsh"
+if [ ! -d "$HOME/.oh-my-zsh" ]; then
+  sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended --keep-zshrc
+else
+  echo "already installed"
+fi
+
 # 5. Hammerspoon (Mac-only)
 step "Hammerspoon config"
 mkdir -p "$HOME/.hammerspoon/Spoons"
