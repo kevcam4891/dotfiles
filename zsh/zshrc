@@ -40,6 +40,8 @@ if [ -d "$HOME/.oh-my-zsh" ]; then
   export ZSH="$HOME/.oh-my-zsh"
   ZSH_THEME="robbyrussell"
   plugins=(git aws)
+  # direnv loads .envrc files (e.g. AWS_PROFILE for ~/dev/campfire); its plugin warns if direnv is missing
+  (( $+commands[direnv] )) && plugins+=(direnv)
   SHOW_AWS_PROMPT=false               # aws plugin: don't add the profile to the right-hand prompt...
   source "$ZSH/oh-my-zsh.sh"
 

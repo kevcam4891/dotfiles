@@ -21,6 +21,7 @@ brew "examspark/examspark/opaws"
 brew "gh"
 brew "git-revise"
 brew "withgraphite/tap/graphite"       # `gt`
+brew "direnv"                          # per-folder env vars from .envrc (hooked in by zsh/zshrc)
 
 # JS / Python / Java runtimes
 brew "nvm"                             # Node versions are installed by setup.sh
