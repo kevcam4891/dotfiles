@@ -38,6 +38,10 @@ alias ll="ls -lah"
 alias ze="vim ~/.zshrc"
 alias zs="source ~/.zshrc"
 
+# AWS profile picker (npm package awsp, installed by mac/bootstrap-mac.sh into nvm's default Node).
+# It sets AWS_PROFILE in the current shell, so it must be sourced, not run.
+command -v _awsp >/dev/null && alias awsp="source _awsp"
+
 # Git 
 alias gco="git checkout --ours . && git add -A"
 alias esdocd="git checkout staging; git push; git checkout main; git rebase staging; git push; git checkout staging"

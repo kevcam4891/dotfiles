@@ -138,6 +138,9 @@ step "Node (nvm)"
 export NVM_DIR="$HOME/.nvm"; mkdir -p "$NVM_DIR"
 set +u; . "$(brew --prefix nvm)/nvm.sh"
 nvm install 20 && nvm install 22 && nvm install 24 && nvm alias default 24
+# Global npm tools go into the default Node (24); nvm keeps globals per Node version.
+nvm use default >/dev/null
+command -v _awsp >/dev/null 2>&1 || npm install -g awsp   # AWS profile picker; `awsp` alias is in zsh/zshrc
 set -u
 
 # 10. Claude Code CLI
