@@ -32,6 +32,13 @@ defaults -currentHost write NSGlobalDomain com.apple.trackpad.fourFingerVertSwip
 # --- Trackpad: four-finger swipe down = App Exposé (all windows of the current app) ---
 # Same as System Settings → Trackpad → More Gestures → App Exposé. Off by default.
 defaults write com.apple.dock showAppExposeGestureEnabled -bool true
+
+# --- Spaces: keep them in a fixed order ---
+# Same as System Settings → Desktop & Dock → Mission Control →
+# "Automatically rearrange Spaces based on most recent use". On by default.
+defaults write com.apple.dock mru-spaces -bool false
+
+# The Dock owns the App Exposé and Spaces settings above; restart it to apply them.
 killall Dock 2>/dev/null || true
 
 # --- Trackpad: tap to click ---
