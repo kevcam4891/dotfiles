@@ -64,6 +64,16 @@ fi
 step "Shared config"
 bash "$DOTFILES/install.sh"
 
+# 4a. Git name and email. Saved to ~/.gitconfig.local, not with `git config --global`:
+# ~/.gitconfig is a link into this repo, so --global would edit the shared git/gitconfig.
+# Anything already set is kept.
+step "Git identity"
+git config --global --includes user.name >/dev/null \
+  || git config --file "$HOME/.gitconfig.local" user.name "Kevin Campbell"
+git config --global --includes user.email >/dev/null \
+  || git config --file "$HOME/.gitconfig.local" user.email "kevin@examspark.com"
+echo "$(git config --global --includes user.name) <$(git config --global --includes user.email)>"
+
 # 4b. Oh My Zsh (loaded by zsh/zshrc). Keeps ~/.zshrc and the login shell as they are.
 step "Oh My Zsh"
 if [ ! -d "$HOME/.oh-my-zsh" ]; then
