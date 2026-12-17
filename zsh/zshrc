@@ -193,6 +193,9 @@ function esdelbr {
 # alias esampapps="awse amplify list-apps | jq '.apps[] | { id: .appId, arn: .appArn, name: .name }'"
 # alias escanstart="awse ec2 start-instances --instance-id i-0d1b555f3f8836654"
 # alias escanstop="awse ec2 stop-instances --instance-id i-0d1b555f3f8836654"
+alias wb="cd ~/dev/campfire/campfire-workbench"
+alias wbd="wb; pnpm cli dash"
+alias wbi="wb; pnpm cli benches:info"
 
 function gphot {
   [ $(git symbolic-ref HEAD 2>/dev/null | cut -d"/" -f 3) = develop ] && echo hello
